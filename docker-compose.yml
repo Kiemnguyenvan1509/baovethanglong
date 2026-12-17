@@ -1,0 +1,33 @@
+# Triển khai trên VPS: app Next.js/Payload + Caddy (HTTPS tự động).
+# Database dùng Supabase (schema "baovethanglong") nên không cần container Postgres.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      - media:/app/media
+      - cv-files:/app/private/cv-files
+    expose:
+      - '3000'
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  media:
+  cv-files:
+  caddy_data:
+  caddy_config:

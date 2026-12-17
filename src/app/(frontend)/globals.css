@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+/* ===== Design tokens – bộ màu ĐỎ / ĐEN / TRẮNG theo logo Thăng Long Security (fanpage) ===== */
+@theme {
+  --font-sans: var(--font-be-vietnam), 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: var(--font-be-vietnam), 'Be Vietnam Pro', sans-serif;
+
+  --color-primary: #0e0e10;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1c21;
+  --color-primary-soft: #f3f3f5;
+  --color-accent: #d71920;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #fdecec;
+  --color-on-accent-soft: #9b0f14;
+  --color-surface: #ffffff;
+  --color-on-surface: #0e0e10;
+  --color-surface-alt: #f6f6f7;
+  --color-muted: #5f6168;
+  --color-on-dark-muted: #b9bac1;
+  --color-outline: #e4e4e7;
+  --color-outline-dark: #2e2f35;
+  --color-success: #15803d;
+  --color-error: #ba1a1a;
+  --color-error-soft: #ffedea;
+  --color-zalo: #0068ff;
+  /* Đỏ sáng cho chữ/biểu tượng đỏ nằm trên nền đen (đủ tương phản AA) */
+  --color-accent-bright: #ff4a43;
+  --color-gold: #cda04f;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 88px;
+
+  --text-display: 60px;
+  --text-display--line-height: 70px;
+  --text-display--letter-spacing: -1.2px;
+  --text-display-m: 32px;
+  --text-display-m--line-height: 40px;
+  --text-display-m--letter-spacing: -0.5px;
+  --text-h1: 40px;
+  --text-h1--line-height: 48px;
+  --text-h1--letter-spacing: -0.8px;
+  --text-h1-m: 28px;
+  --text-h1-m--line-height: 36px;
+  --text-h1-m--letter-spacing: -0.4px;
+  --text-h2: 32px;
+  --text-h2--line-height: 40px;
+  --text-h2--letter-spacing: -0.5px;
+  --text-h3: 24px;
+  --text-h3--line-height: 32px;
+  --text-h3--letter-spacing: -0.3px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 26px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 29px;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.8px;
+
+  --shadow-soft: 0 12px 32px -8px rgb(14 14 16 / 0.12);
+  --shadow-red: 0 14px 34px -10px rgb(215 25 32 / 0.45);
+  --ease-card: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface text-on-surface font-sans text-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-label-lg font-semibold transition-all duration-150 ease-out active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-5 md:px-6;
+  }
+  .section {
+    @apply py-12 md:py-section-md lg:py-section-lg;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-label-md font-bold tracking-[0.14em] uppercase text-accent before:h-0.5 before:w-8 before:bg-current;
+  }
+  .heading-xl {
+    @apply text-h1-m font-bold md:text-h1;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent shadow-sm hover:brightness-95;
+  }
+  .btn-navy {
+    @apply btn bg-primary text-on-primary hover:bg-primary-container;
+  }
+  .btn-outline {
+    @apply btn border border-outline bg-surface text-primary hover:bg-surface-alt;
+  }
+  .btn-outline-light {
+    @apply btn border border-on-primary bg-primary/40 text-on-primary backdrop-blur-sm hover:bg-white/10;
+  }
+  .btn-ghost {
+    @apply btn text-primary hover:bg-surface-alt;
+  }
+  .card {
+    @apply rounded-lg border border-outline bg-surface shadow-sm;
+  }
+  .card-hover {
+    @apply transition-all duration-[220ms] ease-card hover:-translate-y-1 hover:shadow-soft;
+  }
+  .field-label {
+    @apply text-label-md font-semibold text-on-surface;
+  }
+  .field-input {
+    @apply min-h-12 w-full rounded-md border border-outline bg-surface px-4 py-2.5 text-body text-on-surface placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent aria-[invalid=true]:border-error;
+  }
+  .field-error {
+    @apply text-body-sm text-error;
+  }
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:after:scale-x-100;
+  }
+  .stats-pattern {
+    background-image: radial-gradient(rgb(215 25 32 / 0.22) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Nội dung bài viết từ CMS */
+  .prose-content {
+    @apply text-body-lg text-on-surface;
+  }
+  .prose-content > * + * {
+    @apply mt-5;
+  }
+  .prose-content h2 {
+    @apply mt-10 text-h3 font-bold text-on-surface md:text-h2;
+  }
+  .prose-content h3 {
+    @apply mt-8 text-title-lg font-semibold;
+  }
+  .prose-content ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose-content ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose-content blockquote {
+    @apply rounded-r-md border-l-4 border-accent bg-surface-alt px-5 py-4 italic text-primary;
+  }
+  .prose-content a {
+    @apply font-medium text-primary underline decoration-accent underline-offset-4;
+  }
+  .prose-content img {
+    @apply rounded-lg;
+  }
+}
+
+/* ===== Đỏ trên nền đen: tự đổi sang đỏ sáng để đủ tương phản ===== */
+:is(.bg-primary, .bg-primary-container, .on-dark) .text-accent {
+  color: var(--color-accent-bright);
+}
+
+/* ===== Hiệu ứng hiện đại ===== */
+/* Vệt sáng đỏ phía sau hero / dải tối */
+.glow-red {
+  background-image:
+    radial-gradient(60% 80% at 85% 20%, rgb(215 25 32 / 0.28), transparent 60%),
+    radial-gradient(40% 60% at 0% 100%, rgb(215 25 32 / 0.16), transparent 70%);
+}
+/* Vạch đỏ chéo trang trí */
+.slash-red {
+  background: repeating-linear-gradient(115deg, rgb(215 25 32 / 0.9) 0 6px, transparent 6px 18px);
+}
+/* Thẻ: thanh đỏ chạy ở cạnh trên khi hover */
+.card-hover {
+  position: relative;
+}
+.card-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-card);
+  z-index: 2;
+  border-radius: inherit;
+}
+.card-hover:hover::before {
+  transform: scaleX(1);
+}
+/* Nút chính có bóng đỏ */
+.btn-primary {
+  box-shadow: var(--shadow-red);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

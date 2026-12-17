@@ -1,0 +1,9 @@
+www.baovethanglong.com {
+	redir https://baovethanglong.com{uri} permanent
+}
+
+baovethanglong.com {
+	encode zstd gzip
+	reverse_proxy app:3000
+	header /placeholders/* Cache-Control "public, max-age=604800"
+}

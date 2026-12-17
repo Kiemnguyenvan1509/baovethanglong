@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/* Token theo "Bảo Vệ Thăng Long CMS" design system (Google Stitch) */
+@theme {
+  --font-sans: var(--font-be-vietnam), 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --color-brand-red: #d71920;
+  --color-brand-red-hover: #b8141a;
+  --color-brand-red-tint: #fef2f2;
+  --color-brand-black: #0e0e10;
+  --color-sidebar-active: #1c1c20;
+  --color-sidebar-muted: #a1a1aa;
+  --color-surface: #f6f6f7;
+  --color-card: #ffffff;
+  --color-ink: #0e0e10;
+  --color-muted: #5f6168;
+  --color-line: #e4e4e7;
+  --color-line-hover: #d4d4d8;
+  --color-success: #15803d;
+  --color-success-tint: #f0fdf4;
+
+  --radius-sm: 6px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+
+  --text-h1: 26px;
+  --text-h1--line-height: 34px;
+  --text-h1--letter-spacing: -0.3px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-title: 16px;
+  --text-title--line-height: 24px;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-small: 12px;
+  --text-small--line-height: 16px;
+  --text-eyebrow: 11px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.6px;
+
+  --shadow-card: 0 1px 3px rgb(14 14 16 / 0.04);
+}
+
+@layer base {
+  /* Ẩn thanh cuộn (vẫn cuộn bằng chuột / cảm ứng) */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  html,
+  body {
+    @apply bg-surface text-ink font-sans text-body antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-red;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility btn {
+  @apply inline-flex h-10 items-center justify-center gap-2 rounded-control px-4 text-label font-semibold whitespace-nowrap transition-colors duration-150 ease-out disabled:opacity-60;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-card shadow-card;
+  }
+  .btn-primary {
+    @apply btn bg-brand-red px-6 text-white hover:bg-brand-red-hover;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-card text-ink hover:border-line-hover hover:bg-surface;
+  }
+  .btn-danger {
+    @apply btn bg-transparent text-brand-red hover:bg-brand-red-tint;
+  }
+  .label {
+    @apply text-label font-semibold text-ink;
+  }
+  .hint {
+    @apply text-small text-muted;
+  }
+  .input {
+    @apply h-11 w-full rounded-control border border-line bg-card px-3 text-body text-ink placeholder:text-muted/70 transition-colors duration-150 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 focus:outline-none;
+  }
+  textarea.input {
+    @apply h-auto min-h-24 py-2.5;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-sm px-2 py-0.5 text-small font-medium;
+  }
+  .rte:empty::before {
+    content: attr(data-placeholder);
+    @apply text-muted/70;
+  }
+  .rte h2 {
+    @apply mt-4 mb-2 text-h2 font-bold;
+  }
+  .rte h3 {
+    @apply mt-3 mb-1.5 text-title font-semibold;
+  }
+  .rte p {
+    @apply mb-3;
+  }
+  .rte ul {
+    @apply mb-3 list-disc pl-6;
+  }
+  .rte ol {
+    @apply mb-3 list-decimal pl-6;
+  }
+  .rte a {
+    @apply text-brand-red underline;
+  }
+  .rte blockquote {
+    @apply border-l-4 border-brand-red pl-3 text-muted italic;
+  }
+}
